@@ -1,0 +1,16 @@
+{
+  "name": "Dev Container",
+  "dockerFile": "../devops/dockerfiles/Dockerfile.dev",
+  "context": "..",
+  "remoteUser": "appuser",
+  "workspaceFolder": "/home/appuser/data_entry",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/home/appuser/data_entry,type=bind,consistency=cached",
+    "source=${env:HOME}/.gitconfig,target=/home/appuser/.gitconfig,type=bind,consistency=cached,readonly"
+  ],
+  "extensions": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+  ],
+  "postCreateCommand": "make install"
+}
